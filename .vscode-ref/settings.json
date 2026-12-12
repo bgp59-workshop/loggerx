@@ -1,0 +1,39 @@
+{
+    "files.watcherExclude": {
+        "build/": true,
+        "local/": true,
+        "release/": true,
+        "runtime/": true,
+        "testdata/": true,
+        "vendor/": true,
+        "vendor.org/": true,
+        "volumes/": true
+    },
+    "python.analysis.exclude": [
+        "build/",
+        "local/",
+        "release/",
+        "runtime/",
+        "testdata/",
+	    "vendor/",
+	    "vendor.org/",
+        "volumes/"
+    ],
+    "search.exclude": {
+        "build/": true,
+        "local/": true,
+        "release/": true,
+        "runtime/": true,
+        "testdata/": true,
+        "vendor/": true,
+        "vendor.org/": true,
+        "volumes/": true
+    },
+    "[markdown]": {
+        "editor.formatOnSave": true,
+        "editor.tabSize": 2
+    },
+    "python.defaultInterpreterPath": "${workspaceFolder}/.conda-env/bin/python",
+    "python-envs.defaultEnvManager": "ms-python.python:conda",
+    "python-envs.defaultPackageManager": "ms-python.python:conda",
+}

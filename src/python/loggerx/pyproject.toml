@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]  # for the SPDX string of license
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loggerx"
+dynamic = ["version"]
+description = "A structured logger: key=value or JSON entries, child loggers, and a size-rotated log file."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]  # a link to the LICENSE of the project root
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+# The development tools, pinned so that every checkout formats, lints and
+# builds alike; the package itself depends on nothing.
+dev = ["build==1.6.1", "mypy==2.4.1", "ruff==0.17.7"]
+
+[project.urls]
+Homepage = "https://github.com/bgp59/loggerx"
+
+[tool.setuptools.packages.find]
+include = ["loggerx*"]
+
+[tool.setuptools.package-data]
+loggerx = ["py.typed"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# The package docstring, which docs/PythonAPI.md shows, has example entries.
+"loggerx/__init__.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true

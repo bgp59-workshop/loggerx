@@ -1,0 +1,59 @@
+# loggerx Configuration Reference
+#
+# The configuration of the log, as a section of the application's own
+# configuration file. Copy the section into that file, under a top-level
+# key of the application's choice, "logger_config" by convention.
+#
+# loggerx reads no file. The application parses its file with the YAML or
+# JSON parser of its choice, into generic maps, lists and scalars, then
+# converts the section, and creates the root logger from the result:
+#
+#   cfg, err = NewLoggerConfigFromMap(parsed["logger_config"])
+#   root, err = NewRootLogger(cfg)
+#
+# A missing section or key, or one left empty, keeps its default value. An
+# unknown key is an error. See NewLoggerConfigFromMap in specs/user-api.md.
+
+##########################################
+# Formats Used In This Configuration
+##########################################
+
+# Size format: a number, then an optional unit, with no space between them:
+# "B" for bytes, "KB" for kilobytes, "MB" for megabytes, "GB" for gigabytes.
+# No unit means bytes. The units are binary, i.e. 1KB is 1024 bytes and 1MB
+# is 1048576 bytes, and case-insensitive. The number may have a fraction,
+# e.g. "1.5MB"; the size is rounded down to a whole number of bytes. A plain
+# integer is a number of bytes too.
+
+##########################################
+# Logger Configuration
+##########################################
+logger_config:
+  # Whether to log in JSON format rather than in key=value plain text.
+  # Default: false.
+  use_json: false
+
+  # The log level, the least severe level written; one of the following,
+  # from the most to the least severe, in any case:
+  #   panic, fatal, error, warning, info, debug, trace
+  # Default: info.
+  log_level: info
+
+  # Whether to omit the source file:line, the "src" field, from the log
+  # entries. Default: false.
+  disable_src_file: false
+
+  # The log file path, or "stderr" to log to the standard error; empty also
+  # stands for stderr. The file is appended to, and created if missing; its
+  # directory must exist. Default: stderr.
+  log_file: stderr
+
+  # The size at which the log file is rotated, size format. 0 disables the
+  # rotation. Go rounds it up to whole megabytes. Default: 10MB.
+  log_file_max_size: 10MB
+
+  # How many older log files to keep upon rotation, from 1 to 200000; a
+  # smaller value is taken as 1, a larger one as 200000. The backup names
+  # depend on the language: e.g. app.log.1 in Python, app.1.log in C++, a
+  # timestamped name in Go; see Log File in specs/user-api.md. Default: 1.
+  log_file_max_backup_num: 1
