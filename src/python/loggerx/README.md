@@ -31,11 +31,30 @@ describes them.
 
 ## Development
 
-From this directory, with the project's `.conda-env` activated, install
-the package in editable mode with its development tools, then:
+### Python Environment
+
+Create a virtual environment per Python version at the project root, named
+`.python-VER`, e.g. `.python-3.12`, and a symlink, `.python`, to the one to
+use. The symlink determines which version of Python runs the tests and the
+other development tools. From the project root:
 
 ```bash
-pip install -e ".[dev]"                   # once
+conda create -p .python-3.12 python=3.12  # or: python3.12 -m venv .python-3.12
+ln -sfn .python-3.12 .python
+```
+
+To test with another version, create its environment, point `.python` to it,
+then install the development tools in it, as below. Git ignores both the
+environments and the symlink.
+
+### Build And Test
+
+From this directory, with the project's `.python/bin` first in the `PATH`,
+install the package in editable mode with its development tools, then:
+
+```bash
+export PATH="$(cd ../../.. && pwd)/.python/bin:$PATH"
+pip install -e ".[dev]"                   # once per environment
 python -m unittest                        # the tests, and every example
 python tools/gen_api_md.py                # regenerate docs/PythonAPI.md
 ruff format . && ruff check .

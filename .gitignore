@@ -197,6 +197,7 @@ celerybeat.pid
 
 # Environments
 .conda-env/
+/.python*
 .env
 .venv
 env/

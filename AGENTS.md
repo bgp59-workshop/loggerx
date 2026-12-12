@@ -81,7 +81,7 @@ say.
 ## Compilers And Interpreters
 
 - use `python`, `python3`, `pip`, `pip3` and in general all Python related
-  commands from `.conda-env/bin` if the path exists.
+  commands from `.python/bin` if the path exists.
 
 ## Layout
 
