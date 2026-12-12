@@ -2,15 +2,21 @@
 
 # loggerx
 
-```python
-import loggerx
-```
-
 A structured logger: key=value or JSON entries, child loggers named after
 their component, and a size-rotated log file. It is built on the standard
 `logging` package, with no other dependency, and has the same API,
 configuration and entries as its Go and C++ versions; see the User API,
 [specs/user-api.md](../specs/user-api.md). It needs Python 3.12 or later.
+
+### Install
+
+```bash
+pip install https://github.com/bgp59/loggerx/releases/download/v0.0.1/loggerx-0.0.1-py3-none-any.whl
+```
+
+```python
+import loggerx
+```
 
 ### Quick Start
 
@@ -18,6 +24,10 @@ The program creates one root logger at startup, logs through child loggers
 of it, and closes it at exit:
 
 ```python
+import sys
+
+import loggerx
+
 cfg = loggerx.new_logger_config()
 cfg.LogFile = "/var/log/myapp.log"
 cfg.LogLevel = loggerx.LOG_LEVEL_DEBUG

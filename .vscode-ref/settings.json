@@ -1,6 +1,7 @@
 {
     "files.watcherExclude": {
         ".python*/": true,
+        "**/.ruff_cache/**": true,
         "build/": true,
         "local/": true,
         "release/": true,
@@ -12,6 +13,7 @@
     },
     "python.analysis.exclude": [
         ".python*/",
+        "**/.ruff_cache",
         "build/",
         "local/",
         "release/",
@@ -23,6 +25,7 @@
     ],
     "search.exclude": {
         ".python*/": true,
+        "**/.ruff_cache": true,
         "build/": true,
         "local/": true,
         "release/": true,

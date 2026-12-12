@@ -73,9 +73,21 @@ change the docstrings, then regenerate it, from this directory:
 python tools/gen_api_md.py
 ```
 
-Regenerate it after any change to those docstrings, and after any change
-above one of those names in its source file: the doc links each name to
-its source line. `python -m unittest` fails while the doc is out of date:
+Regenerate it after a change of:
+
+- the docstring of an exportable name, or its definition, e.g. a signature;
+- the package docstring, or `__all__`, in `loggerx/__init__.py`;
+- any code above an exportable name in its source file: the doc links each
+  name to its source line;
+- the version in [SEMVER](../../../SEMVER): the Install section
+  of the doc has the `pip install` command of that release;
+- the generator itself, `tools/gen_api_md.py`.
+
+Building the wheel, as in [Build And Test](#build-and-test), regenerates it
+too: commit the doc if it changed, before tagging a release. An editable
+install doesn't regenerate it.
+
+`python -m unittest` fails while the doc is out of date:
 `tests/test_api_doc.py` runs `python tools/gen_api_md.py --check`.
 `tools/gen_api_md.py` uses only the standard library, so the `dev` extra
 isn't needed to run it.

@@ -10,6 +10,10 @@ The program creates one root logger at startup, logs through child loggers
 of it, and closes it at exit:
 
 ```python
+import sys
+
+import loggerx
+
 cfg = loggerx.new_logger_config()
 cfg.LogFile = "/var/log/myapp.log"
 cfg.LogLevel = loggerx.LOG_LEVEL_DEBUG
