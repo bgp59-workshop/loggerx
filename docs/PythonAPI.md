@@ -11,7 +11,7 @@ configuration and entries as its Go and C++ versions; see the User API,
 ### Install
 
 ```bash
-pip install https://github.com/bgp59/loggerx/releases/download/v0.0.1/loggerx-0.0.1-py3-none-any.whl
+pip install https://github.com/bgp59/loggerx/releases/download/v0.0.2/loggerx-0.0.2-py3-none-any.whl
 ```
 
 ```python
